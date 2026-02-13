@@ -1,0 +1,110 @@
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+<app-navbar></app-navbar>
+<div class="showproduct-container">
+
+  <!-- CATEGORY ROW -->
+  <div class="category-grid">
+
+     <div class="category-col" (click)="showAll()">
+      <div class="category-circle">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWJxPL1YPAkDgwKO4cPxTtb2-PFu1ahD4Rp2hFO7nOkovqT2qsO_lHf4L03LM6l4wfL-Y&usqp=CAU" alt="" />
+      </div>
+      <div class="category-label">all-products</div>
+    </div>
+
+    <div class="category-col" *ngFor="let cat of pagedCategories; let i = index" (click)="selectCategory(cat)">
+      <div class="category-circle" [class.selected]="cat.id === selectedCategory?.id">
+        <img *ngIf="cat.image" [src]="'data:image/jpeg;base64,' + cat.image" alt="{{cat.name}}" />
+      </div>
+      <div class="category-label">{{cat.name}}</div>
+    </div>
+  </div>
+  <!-- CATEGORY PAGINATION -->
+  <div class="category-pagination">
+    <button (click)="prevCategoryPage()" [disabled]="currentCategoryPage === 1">Prev</button>
+    <span>Page {{currentCategoryPage}} of {{totalCategoryPages}}</span>
+    <button (click)="nextCategoryPage()" [disabled]="currentCategoryPage === totalCategoryPages">Next</button>
+  </div>
+
+  <!-- FILTER + PRODUCTS -->
+  <div class="filter-products">
+
+    <!-- FILTER SECTION -->
+    <div class="filter-section">
+      <h3>Filter Products by Price</h3>
+      <label>filter Price:
+        <input type="range" [(ngModel)]="minPrice" [min]="0" [max]="maxProductPrice" (ngModelChange)="onPriceChange()">
+        {{minPrice}}
+      </label>
+
+      <!-- <label>Max Price:
+        <input type="range" [(ngModel)]="maxPrice" [min]="0" [max]="maxProductPrice" (ngModelChange)="onPriceChange()">
+        {{maxPrice === 0 ? maxProductPrice : maxPrice}}
+      </label> -->
+
+      <button (click)="resetPriceFilter()">Reset</button>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="products-container" *ngIf="filteredProducts.length > 0; else noProducts">
+      <div class="product-card" *ngFor="let p of filteredProducts">
+        <div class="im" (click)="getDetail(p)">
+          <img [src]="'data:image/jpeg;base64,' + p.imageData" alt="{{p.name}}">
+        </div>
+        <h4>{{p.name}}</h4>
+        <p>Price: {{p.price | currency:'INR':'symbol':'1.0-0' }}</p>
+      </div>
+    </div>
+
+    <!-- MESSAGE IF NO PRODUCT -->
+    <ng-template #noProducts>
+      <div class="no-product-msg">
+        <p>No products found matching your filter 😞</p>
+      </div>
+    </ng-template>
+
+  </div>
+
+<footer class="footer-container">
+  <div class="footer-top">
+    <div class="footer-col">
+      <h2 class="footer-title">Store Location</h2>
+      <p>500 Terry Francine Street</p>
+      <p>San Francisco, CA 94158</p>
+      <p>Email: user&#64;mysite.com</p> <!-- Correctly encoded @ -->
+      <p>123-456-7890</p>
+
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Shop</h2>
+      <a href="#">Shop All</a>
+      <a href="#">Computers</a>
+      <a href="#">Tablets</a>
+      <a href="#">Drones & Cameras</a>
+      <a href="#">Audio</a>
+      <a href="#">Mobile</a>
+      <a href="#">T.V & Home Cinema</a>
+      <a href="#">Wearable Tech</a>
+      <a href="#">Sale</a>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Customer Support</h2>
+      <a href="#">Contact Us</a>
+      <a href="#">Help Center</a>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Policy</h2>
+      <a href="#">Shipping & Returns</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Payment Methods</a>
+      <a href="#">FAQ</a>
+    </div>
+  </div>
+</footer>
+</div>

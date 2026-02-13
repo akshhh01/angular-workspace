@@ -1,0 +1,105 @@
+<!-- <div class="mt-4" *ngIf="isShowMode">
+<div class="container">
+  <div class="row mt-4">
+    <div class="col-6">
+
+      <table class="table table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>mobile</th>
+                <th>fees</th>
+                <th>Address</th>
+                <th>action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of students">
+                <td>{{item.id}}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.mobile }}</td>
+                <td>{{ item.fees }}</td>
+                <td>{{ item.address }}</td>
+                <td>
+                  <button class="btn btn-info btn-sm" (click)="editStudent(item)">Edit</button>
+                  <button *ngIf="item.id !== null" class="btn btn-danger btn-sm"
+                  (click)="deleteStudent(item.id)">
+                  Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+-->
+
+
+
+
+ <div class="mt-4" *ngIf="isCreateMode">
+ <div class="container">
+  <div class="row mt-4">
+    <div class="col-6">
+      <form> <div class="form-group">
+        <label for="">Enter id</label><br>
+        <input type="text" name="id" [(ngModel)]="student.id" class="form control"/><br><br>
+      </div>
+      <div class="form-group">
+        <label for="">Enter Name</label><br>
+        <input type="text" name="name" [(ngModel)]="student.name" class="form control"/><br><br>
+      </div>
+      <div class="form-group">
+        <label for="">Enter mobile</label><br>
+        <input type="text" name="mobile" [(ngModel)]="student.mobile" class="form control"/><br><br>
+      </div>
+      <div class="form-group">
+        <label for="">Enter fees</label><br>
+        <input type="text" name="fees" [(ngModel)]="student.fees" class="form control"/><br><br>
+      </div>
+      <div class="form-group">
+        <label for="">Enter address</label><br>
+        <input type="text" name="address" [(ngModel)]="student.address" class="form control"/><br><br>
+      </div>
+      <button class="btn btn-secondary" (click)="saveStudents()">Submit</button>
+      </form>
+    </div>
+  </div>
+  <div *ngIf="error" class="alert alert-info empty">{{error}}</div>
+</div>
+<!-- </div> -->
+
+
+<!-- <div class="mt-4" *ngIf="isEditMode">
+  <div class="container">
+   <div class="row mt-4">
+     <div class="col-6">
+       <form>
+        <div class="form-group">
+         <label for="">Enter id</label><br>
+         <input type="hidden" name="id" [(ngModel)]="student.id" class="form control"/><br><br>
+       </div>
+       <div class="form-group">
+         <label for="">Enter Name</label><br>
+         <input type="text" name="name" [(ngModel)]="student.name" class="form control"/><br><br>
+       </div>
+       <div class="form-group">
+         <label for="">Enter mobile</label><br>
+         <input type="text" name="mobile" [(ngModel)]="student.mobile" class="form control"/><br><br>
+       </div>
+       <div class="form-group">
+         <label for="">Enter fees</label><br>
+         <input type="text" name="fees" [(ngModel)]="student.fees" class="form control"/><br><br>
+       </div>
+       <div class="form-group">
+         <label for="">Enter address</label><br>
+         <input type="text" name="address" [(ngModel)]="student.address" class="form control"/><br><br>
+       </div>
+       <button class="btn btn-secondary" (click)="saveStudent(student)">update</button>
+       </form>
+     </div>
+   </div>
+ </div>
+ </div> -->
+

@@ -1,0 +1,205 @@
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+<!-- 🛒 Cart Page -->
+<div class="shopping-cart-container" [class.blur-background]="showAddressModal">
+  <!-- Navbar -->
+  <app-navbar></app-navbar>
+
+  <!-- Main Cart -->
+  <main class="cart-main">
+    <!-- Cart Items -->
+    <section class="cart-items">
+      <div class="cart-title">
+        <span class="title-bold">Shopping Cart</span>
+        <span class="item-number">({{ carts.length }} item)</span>
+      </div>
+
+      <div class="shipping-message">
+        Free shipping, arrives Mon, Sep 11–Thu, Sep 14
+      </div>
+
+<div class="cart-item" *ngFor="let c of carts; let i = index">
+  <img class="item-img" [src]="'data:image/jpeg;base64,' + c.image" alt="Product Image" />
+
+  <div class="desc">
+    <div class="item-name">{{ c.name }}</div>
+    <div class="item-detail">{{ c.description }}</div>
+  </div>
+
+  <div class="pricing">
+    <span class="item-price">₹{{ formatNumber(c.price) }}</span>
+
+    <div class="item-qty">
+      <button (click)="itemDecrease(i)">-</button>
+      <span>{{ c.quantity }}</span>
+      <button (click)="itemIncrease(i)">+</button>
+    </div>
+
+    <span class="item-savings">₹{{ formatNumber(c.total) }}</span>
+
+    <button class="remove-btn" (click)="removeItem(i)">
+      <i class="fa-solid fa-trash"></i> Remove
+    </button>
+
+    <button class="buy-btn" (click)="openAdd(c)">
+      <i class="fa-solid fa-bolt"></i> Buy Now
+    </button>
+  </div>
+</div>
+
+      <div class="delivery-options">Pickup and delivery options</div>
+    </section>
+
+    <!-- Cart Summary -->
+    <aside class="cart-summary">
+      <div class="summary-card">
+        <div class="summary-top"></div>
+
+        <div class="summary-row">
+          Sub Total ({{ totalQuantity }} item)
+          <span>₹{{ formatNumber(totalAmount) }}</span>
+        </div>
+
+        <div class="summary-row">
+          Delivery
+          <span class="delivery-type">Standard</span>
+          <span>Free</span>
+        </div>
+
+        <hr />
+
+        <div class="summary-row summary-total">
+          Estimated total
+          <span>₹{{ formatNumber(totalAmount) }}</span>
+        </div>
+
+        <div class="summary-row">
+          Shipping <span class="summary-green">Free</span>
+        </div>
+        <div class="summary-row">
+          Taxes <span class="summary-blue">15% (auto)</span>
+        </div>
+
+        <div class="summary-row summary-big-total">
+          Total
+          <span>₹{{ formatNumber(totalAmount) }}</span>
+        </div>
+
+     <button class="checkout-btn"
+        (click)="openCheckout()"
+        [disabled]="carts.length === 0">
+  Continue to checkout
+</button>
+
+      </div>
+    </aside>
+  </main>
+</div>
+
+
+<div class="modal-overlay" *ngIf="isadd">
+  <div class="address-container">
+    <!-- Close button -->
+    <button class="close-icon" (click)="closeAdd()">
+      <i class="fa-solid fa-square-xmark"></i>
+    </button>
+
+    <h3>Select Delivery Address</h3>
+
+    <!-- Existing addresses with radio -->
+    <div class="saved-addresses">
+      <label *ngFor="let add of user?.addresses" class="address-card">
+        <input
+          type="radio"
+          name="selectedAddress"
+          [value]="add"
+          [(ngModel)]="newAddress"
+        />
+        <div class="address-info">
+          <p><b>{{ add.fullAddress }}</b></p>
+          <p>{{ add.city }}, {{ add.state }}</p>
+        </div>
+      </label>
+    </div>
+    <hr />
+
+    <!-- New address form -->
+    <h4>Add New Address</h4>
+    <form #addressForm="ngForm" (ngSubmit)="confirmAddress(addressForm)">
+      <input
+        type="text"
+        name="fullAddress"
+        [(ngModel)]="newAddress.fullAddress"
+        placeholder="Full Address"
+        required
+      />
+      <div *ngIf="addressForm.submitted && !newAddress.fullAddress" class="error">
+        Please enter full address
+      </div>
+
+      <input
+        type="text"
+        name="city"
+        [(ngModel)]="newAddress.city"
+        placeholder="City"
+        required
+      />
+      <div *ngIf="addressForm.submitted && !newAddress.city" class="error">
+        Please enter city
+      </div>
+
+      <input
+        type="text"
+        name="state"
+        [(ngModel)]="newAddress.state"
+        placeholder="State"
+        required
+      />
+      <div *ngIf="addressForm.submitted && !newAddress.state" class="error">
+        Please enter state
+      </div>
+
+
+
+      <!-- Use current location -->
+      <div class="location-option" (click)="getCurrentLocation()">
+        <span class="location-icon">📍</span>
+        <p>Use Current Location</p>
+      </div>
+
+      <!-- Save / Use button -->
+      <button (click)="buyNow1()">Use This Address</button>
+    </form>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" *ngIf="ispayment">
+  <div class="payment-container">
+    <!-- Close button -->
+    <button class="close-icon" (click)="closePAyment()">
+      <i class="fa-solid fa-square-xmark"></i>
+    </button>
+
+    <h2>Select Payment Method</h2>
+
+    <div class="payment-options">
+      <label *ngFor="let method of paymentMethods" class="option-card">
+        <input
+          type="radio"
+          name="payment"
+          [value]="method"
+          [(ngModel)]="selectedMethod"
+        />
+        <span>{{ method }}</span>
+      </label>
+    </div>
+
+    <button (click)="confirmPayment()" class="confirm-btn">
+      Confirm Payment
+    </button>
+  </div>
+</div>

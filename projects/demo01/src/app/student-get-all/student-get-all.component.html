@@ -1,0 +1,36 @@
+  <div class="container">
+    <div class="row mt-4">
+      <div class="col-6">
+
+        <table class="table table-hover">
+          <thead class="thead-dark">
+              <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>mobile</th>
+                  <th>fees</th>
+                  <th>Address</th>
+                  <!-- <th>action</th> -->
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let item of students">
+                  <td>{{item.id}}</td>
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.mobile }}</td>
+                  <td>{{ item.fees }}</td>
+                  <td>{{ item.address }}</td>
+                  <!-- <td>
+                    <button class="btn btn-info btn-sm" (click)="editStudent(item)">Edit</button>
+                    <button *ngIf="item.id !== null" class="btn btn-danger btn-sm"
+                    (click)="deleteStudent(item.id)">
+                    Delete</button>
+                  </td> -->
+              </tr>
+          </tbody>
+      </table>
+      <!-- <button class="btn btn-success mt-3" (click)="showCreateForm()" *ngIf="!isCreateMode">Create Student</button> -->
+      </div>
+    </div>
+  </div>
+  <!-- <button class="btn btn-success mt-3" (click)="showCreateForm()" *ngIf="!isCreateMode">Create Student</button> -->

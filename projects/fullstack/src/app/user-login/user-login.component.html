@@ -1,0 +1,59 @@
+
+      <div class="container3" *ngIf="!openForgot && !isOtpSent">
+        <form (ngSubmit)="userLogIn(logInData.email,logInData.password)">
+          <div>
+            <label for="email">Email</label>
+            <input type="email" [(ngModel)]="logInData.email" name="email" value="logInData.email" required/>
+            <hr>
+            <div *ngIf="email" [ngClass]="isEmail ? 'alert alert-danger' : 'alert alert-success'">
+              {{ email }}
+            </div>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input type="password" [(ngModel)]="logInData.password" [ngModelOptions]="{standalone:true}" name="Password"
+            value="logInData.password"  required/>
+            <hr>
+            <div *ngIf="password" [ngClass]="isPassword ? 'alert alert-danger' : 'alert alert-success'">
+              {{ password }}
+            </div>
+          </div>
+          <button type="submit" class="btn">log-in</button>
+          <div *ngIf="message" [ngClass]="isError ? 'alert alert-danger' : 'alert alert-success'"> {{ message }}
+          </div>
+          <div class="forgot" *ngIf="isfotget">
+              <p (click)="forgot()">forgot password?</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="container" *ngIf="openForgot">
+            <input type="email" [(ngModel)]="logInData.email" name="email" value="logInData.email" placeholder="enter email" required/>
+             <button type="submit" class="btn">get-otp</button>
+      </div>
+
+
+
+
+
+
+    <div *ngIf="isOtpSent">
+
+  <div class="container">
+    <label for="">OTP</label>
+    <input type="text" [(ngModel)]="otp" name="otp" required />
+    <hr>
+    <div class="text-muted">{{ time }} seconds</div>
+    <p class="otp-message">{{ message }}</p>
+
+         <button *ngIf="!resendButton" class="btn btn-success mt-3" (click)="verify()">
+           Verify OTP
+          </button>
+
+          <button *ngIf="resendButton" class="btn btn-warning mt-3" (click)="resend()">
+            Resend OTP
+          </button>
+        </div>
+
+
+</div>

@@ -1,0 +1,182 @@
+<app-navbar></app-navbar>
+<div class="product-detail-container">
+  <div *ngIf="isLoading">Loading product...</div>
+
+  <div *ngIf="detailprod">
+    <div class="product-page">
+      <div class="image-wrapper">
+        <img [src]="'data:image/jpeg;base64,' + detailprod.imageData" alt="{{detailprod.name}}">
+      </div>
+
+      <div class="details">
+        <h1>{{detailprod.name}}</h1>
+        <h2>{{detailprod.price| currency:'INR':'symbol':'1.0-0' }}</h2>
+
+        <div class="quantity-selector">
+          <button (click)="decreaseQty()">-</button>
+          <input type="text" [value]="cartQty" readonly>
+          <button (click)="increaseQty()">+</button>
+        </div>
+  <p *ngIf="istock" style="color: brown; font-weight: 500; margin-top: 5px;">
+  {{ stock }}
+</p>
+        <div class="buttons">
+          <button (click)="addToCart()" [disabled]="detailprod.stock<=0">Add to Cart</button>
+          <button (click)="openAdd()" [disabled]="detailprod.stock<=0">Buy Now</button>
+        </div>
+
+        <div class="product-info">
+          <span>Product Info</span>
+          <p>{{detailprod.description}}</p>
+     <div *ngIf="detailprod.stock <= 0">
+  <p [style.color]="'red'">Out of Stock</p>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- RELATED PRODUCTS -->
+    <div class="related-products" *ngIf="relatedProducts.length>0">
+      <h3>Related Products</h3>
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let p of relatedProducts" (click)="getDetail(p)">
+          <img [src]="'data:image/jpeg;base64,' + p.imageData" alt="{{p.name}}">
+          <p>{{p.name}}</p>
+          <p>{{p.price | currency}}</p>
+        </div>
+      </div>
+    </div>
+<!-- <div  *ngIf="!isSearching">
+  <div class="related-products" *ngIf="allproduct.length>0">
+      <h3>All Products</h3>
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let p of allproduct" (click)="getDetail(p)">
+          <img [src]="'data:image/jpeg;base64,' + p.imageData" alt="{{p.name}}">
+          <p>{{p.name}}</p>
+          <p>{{p.price | currency}}</p>
+        </div>
+      </div>
+    </div></div>
+
+    <div *ngIf="isSearching">
+<div class="related-products">
+<h2>Search Results</h2>
+ <div class="products-grid">
+<div *ngIf="filteredProducts.length > 0; else noResults" class="products-grid">
+  <div class="product" *ngFor="let p of filteredProducts" (click)="getDetail(p)">
+    <img [src]="'data:image/jpeg;base64,' + p.imageData" alt="{{ p.name }}" />
+    <h3>{{ p.name }}</h3>
+    <p class="price">${{ p.price }}</p>
+  </div>
+</div>
+
+<ng-template #noResults>
+  <p class="no-results">No products found.</p>
+</ng-template>
+</div>
+</div> -->
+<div class="related-products">
+  <!-- All Products -->
+  <ng-container *ngIf="!isSearching && allproduct.length > 0">
+    <h3>All Products</h3>
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let p of allproduct" (click)="getDetail(p)">
+        <img [src]="'data:image/jpeg;base64,' + p.imageData" alt="{{ p.name }}" />
+        <h3>{{ p.name }}</h3>
+        <p class="price">{{ p.price | currency }}</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Search Results -->
+  <ng-container *ngIf="isSearching">
+    <h3>Search Results</h3>
+    <div class="products-grid" *ngIf="filteredProducts.length > 0; else noResults">
+      <div class="product-card" *ngFor="let p of filteredProducts" (click)="getDetail(p)">
+        <img [src]="'data:image/jpeg;base64,' + p.imageData" alt="{{ p.name }}" />
+        <h3>{{ p.name }}</h3>
+        <p class="price">{{ p.price | currency }}</p>
+      </div>
+    </div>
+
+    <ng-template #noResults>
+      <p class="no-results">No products found.</p>
+    </ng-template>
+  </ng-container>
+</div>
+
+<!-- ADDRESS MODAL -->
+<div class="modal-overlay" *ngIf="isadd">
+  <div class="address-container">
+    <button class="close-icon" (click)="closeAdd()">X</button>
+    <h3>Select Delivery Address</h3>
+
+    <!-- SAVED ADDRESSES -->
+    <div class="saved-addresses" *ngIf="addresses.length > 0">
+      <label *ngFor="let add of addresses" class="address-card">
+        <input
+          type="radio"
+          name="selectedAddress"
+          [value]="add"
+          [(ngModel)]="newAddress"
+        />
+        <div class="address-info">
+          <p><b>{{ add.fullAddress }}</b></p>
+          <p>{{ add.city }}, {{ add.state }}</p>
+        </div>
+      </label>
+    </div>
+
+    <hr />
+
+    <!-- NEW ADDRESS FORM -->
+    <h4>Add New Address</h4>
+    <form #addressForm="ngForm" (ngSubmit)="confirmAddress(addressForm)">
+      <input
+        type="text"
+        name="fullAddress"
+        [(ngModel)]="newAddress.fullAddress"
+        placeholder="Full Address"
+        required
+      />
+      <input
+        type="text"
+        name="city"
+        [(ngModel)]="newAddress.city"
+        placeholder="City"
+        required
+      />
+      <input
+        type="text"
+        name="state"
+        [(ngModel)]="newAddress.state"
+        placeholder="State"
+        required
+      />
+      <button type="submit">Use This Address</button>
+    </form>
+
+    <!-- USE CURRENT LOCATION -->
+    <button class="current-location-btn" (click)="getCurrentLocation()">
+      Use Current Location
+    </button>
+  </div>
+</div>
+
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" *ngIf="ispayment">
+    <div class="payment-container">
+      <button class="close-icon" (click)="closePayment()">X</button>
+      <h3>Select Payment Method</h3>
+      <div *ngFor="let method of paymentMethods">
+        <input type="radio" name="payment" [value]="method" [(ngModel)]="selectedMethod">
+        {{method}}
+      </div>
+      <button (click)="confirmPayment()">Confirm Payment</button>
+    </div>
+  </div>
+
+</div>
+

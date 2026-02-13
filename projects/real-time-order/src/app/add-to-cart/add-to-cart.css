@@ -1,0 +1,631 @@
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Body ===== */
+body {
+  background-color: #f5f5f5;
+}
+
+/* ===== Main Cart ===== */
+.cart-main {
+  max-width: 980px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 13px;
+  box-shadow: 0 3px 24px rgba(33, 43, 54, 0.11);
+  overflow: hidden;
+  display: flex;
+
+  /* ✅ Space below fixed navbar */
+  padding-top: calc(16vh + 8vh); /* navbar + second navbar heights */
+}
+
+/* ===== Cart Items ===== */
+.cart-items {
+  flex: 3;
+  padding: 32px 24px 20px 36px;
+}
+
+.cart-title {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.title-bold { font-weight: 600; }
+.item-number { color: #888; }
+
+.shipping-message {
+  background: #fcf4d8;
+  color: #a88a47;
+  font-size: 1rem;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+
+.cart-item {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(33, 43, 54, 0.04);
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding: 17px 13px;
+  border: 1px solid #ececec;
+}
+
+.item-img {
+  width: 62px;
+  height: 51px;
+  border-radius: 9px;
+  margin-right: 22px;
+}
+
+.desc { flex: 1; margin-right: 12px; }
+.item-name { font-size: 1.06rem; font-weight: 500; color: #23272b; margin-bottom: 6px; }
+.item-detail { font-size: 0.97rem; color: #606e82; margin-bottom: 3px; }
+
+.pricing {
+  min-width: 120px;
+  max-width: 165px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.item-price { font-size: 1.12rem; font-weight: 600; color: #1674e1; }
+.item-savings { font-size: 0.92rem; color: #28a77f; }
+
+.item-qty {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+.item-qty button {
+  background: #e9edf2;
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #1674e1;
+  margin: 0 6px;
+  cursor: pointer;
+}
+.item-qty span {
+  font-size: 1rem;
+  min-width: 20px;
+  text-align: center;
+  color: #23272b;
+}
+
+/* ===== Cart Summary ===== */
+.cart-summary {
+  flex: 1.2;
+  padding: 32px 18px 20px 12px;
+  min-width: 290px;
+}
+
+.summary-card {
+  background: #fafbfc;
+  padding: 21px 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 14px rgba(33, 43, 54, 0.07);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.03rem;
+  padding: 7px 0;
+  color: #333;
+}
+.summary-green { color: #28a77f; font-weight: 600; }
+.summary-blue { color: #1674e1; font-weight: 600; }
+.summary-total { font-weight: 500; color: #1674e1; }
+.summary-big-total { font-size: 1.17rem; font-weight: 700; color: #1674e1; margin: 19px 0; }
+
+.checkout-btn {
+  width: 100%;
+  background: #1674e1;
+  color: #fff;
+  font-size: 1.11rem;
+  padding: 13px 0;
+  border: none;
+  border-radius: 6px;
+  margin: 18px 0 12px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.checkout-btn:hover { background: #61abff; transform: scale(1.01); transition: 0.3s; }
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.address-container {
+  background: #fff;
+  width: 480px;
+  max-width: 95%;
+  border-radius: 12px;
+  padding: 26px 28px 30px 28px;
+  position: relative;
+}
+
+.close-icon {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.address-title { font-size: 1.3rem; margin-bottom: 15px; font-weight: 600; }
+
+.address-form .form-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+.address-form input { padding: 8px 10px; border-radius: 7px; border: 1px solid #ccc; font-size: 1rem; }
+
+.form-row { display: flex; gap: 10px; }
+.form-row .half { flex: 1; }
+
+.location-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px dashed #ccc;
+  border-radius: 7px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.location-icon { font-size: 1.3rem; }
+
+.save-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 6px;
+  border: none;
+  background: #1674e1;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.save-btn:hover { background: #61abff; transition: 0.3s; }
+
+/* ===== Blur Background ===== */
+.blur-background {
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+
+
+
+/* Address Modal Card */
+.address {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  position: relative; /* for close icon */
+}
+
+/* Address List Items */
+.address p {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+  word-break: break-word;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.address p:hover {
+  background-color: #f0f0f0;
+}
+
+/* Text input */
+.address input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.address input[type="text"]:focus {
+  border-color: #6f3ff5;
+}
+
+/* Current location button */
+.location-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background-color: #f3f3f3;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.location-option:hover {
+  background-color: #e0e0e0;
+}
+
+.location-icon {
+  font-size: 1.5rem;
+}
+
+/* Close icon button */
+.close-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .address {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .location-icon {
+    font-size: 1.3rem;
+  }
+
+  .address input[type="text"] {
+    font-size: 0.95rem;
+  }
+
+  .close-icon {
+    font-size: 1.3rem;
+  }
+}
+/* Address Modal Card */
+.address {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  position: relative; /* for close icon */
+}
+
+/* Address List Items */
+.address p {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+  word-break: break-word;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.address p:hover {
+  background-color: #f0f0f0;
+}
+
+/* Text input */
+.address input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.address input[type="text"]:focus {
+  border-color: #6f3ff5;
+}
+
+/* Current location button */
+.location-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background-color: #f3f3f3;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.location-option:hover {
+  background-color: #e0e0e0;
+}
+
+.location-icon {
+  font-size: 1.5rem;
+}
+
+/* Close icon button */
+.close-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .address {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .location-icon {
+    font-size: 1.3rem;
+  }
+
+  .address input[type="text"] {
+    font-size: 0.95rem;
+  }
+
+  .close-icon {
+    font-size: 1.3rem;
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.payment-container {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.option-card:hover {
+  border-color: #007bff;
+  background: #f4f8ff;
+}
+
+.confirm-btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.confirm-btn:hover {
+  background: #0056b3;
+}
+
+.close-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+}
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.address-container {
+  background: #fff;
+  width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.close-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.saved-addresses {
+  margin: 15px 0;
+}
+
+.address-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.address-card:hover {
+  border-color: #2874f0;
+  background: #f5faff;
+}
+
+.address-card input[type="radio"] {
+  accent-color: #2874f0;
+  margin-top: 5px;
+}
+
+.address-info p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+form input {
+  width: 100%;
+  padding: 8px 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+form input:focus {
+  border-color: #2874f0;
+  outline: none;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: -6px;
+  margin-bottom: 6px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  background: #2874f0;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+button[type="submit"]:hover {
+  background: #1c5dc9;
+}
+
+.location-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+  cursor: pointer;
+  color: #2874f0;
+}
+
+.checkout-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,45 @@
+ <p>directive works!</p>
+<!-- <h2>Select a Course::</h2>
+<select [(ngModel)]="selectedCourse">
+  <option *ngFor="let course of courses" [value]="course">
+    {{course}}
+  </option></select>
+<div [ngSwitch]="selectedCourse" class="mt-4">
+<div *ngSwitchCase="'java'">java course select</div>
+<div *ngSwitchCase="'python'">python course select</div>
+<div *ngSwitchCase="'mern'">mern course select</div>
+<div *ngSwitchCase="'Data-Science'">data-science select</div>
+<div *ngSwitchCase="'c++'">C++ select</div>
+<div *ngSwitchDefault>please select any course</div>
+</div> -->
+
+<h2>Select course ::</h2>
+
+<select [(ngModel)]="selectedCourse">
+  <option [value]="''"disabled>Select a course</option>
+  <option *ngFor="let course of courses"[value]="course.name">{{course.name}}</option>
+</select>
+
+<div [ngSwitch]="selectedCourse" class="mt-4">
+  <div *ngFor="let course of courses">
+    <div *ngSwitchCase="course.name">
+      <h3>{{course.name}}</h3>
+      <p><strong>price: </strong>{{course.price}}</p>
+      <p><strong>Description: </strong>{{course.description}}</p>
+    </div>
+  </div>
+  <div *ngSwitchDefault><p>please select course:</p></div>
+</div>
+<div>
+  <ul>
+    <ng-container *ngFor="let fruit of fruits">
+      <li *ngIf="fruit !== 'Banana'">
+        {{ fruit }}
+      </li>
+    </ng-container>
+  </ul>
+</div>
+
+
+
+

@@ -1,0 +1,101 @@
+section{
+  padding-top: 10px;
+  background-color: azure;
+  width: 35%;
+   height: 50vh;
+   border-radius: 10px;
+   justify-self: center;
+   justify-content: center;
+   margin-top: 150px;
+}
+
+section .d1{
+   justify-items: center;
+}
+
+section .d2 article{
+  margin: 20px;
+}
+
+section .d2 article label{
+   font-weight: 700;
+   margin-left: 100px;
+   width: 15%;
+   font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+section .d2 article input{
+     border-style: none;
+   text-decoration: none;
+    outline: none;
+    margin-left: 75px;
+    display: inline;
+    background-color: transparent;
+    color: black;
+    font-size: large;
+    font-weight: 500;
+    transition: box-shadow 0.3s ease;
+}
+
+section .d2 .btn2{
+   margin-left: 100px;
+   background-color: rgb(43, 255, 0);
+   color: aliceblue;
+   border-radius: 5px;
+   border: none;
+}
+
+section .d2 article .btn1{
+   margin-left: 100px;
+   color: aliceblue;
+   border: none;
+   align-items: center;
+   background-color: blue;
+   border-radius: 5px;
+}
+
+
+
+
+
+section .d3 article .btn3{
+   margin-left: 200px;
+   color: aliceblue;
+   border: none;
+   align-items: center;
+   background-color: blue;
+   border-radius: 5px;
+}
+
+section .d3{
+  margin-top: 50px;
+}
+section .d3 article{
+  margin: 15px;
+}
+
+section .d3 article label{
+   font-weight: 800;
+   margin-left: 100px;
+   width: 15%;
+   font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+section .d3 article input{
+     border-style: none;
+   text-decoration: none;
+    outline: none;
+    margin-left: 75px;
+    display: inline;
+    background-color: transparent;
+    color: black;
+    font-size: large;
+    font-weight: 500;
+    transition: box-shadow 0.3s ease;
+}
+
+section .d3 .btn3{
+   margin-left: 100px;
+   background-color: rgb(43, 255, 0);
+   color: aliceblue;
+   border-radius: 5px;
+   border: none;
+}

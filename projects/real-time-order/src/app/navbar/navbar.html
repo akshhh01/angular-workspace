@@ -1,0 +1,147 @@
+<!-- Bootstrap Icons CDN -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+/>
+
+<nav class="navb">
+  <!-- 🔹 Logo -->
+  <article class="im">
+    <img src="https://img.freepik.com/free-vector/quill-pen-logo-template_23-2149852429.jpg?semt=ais_hybrid&w=740" alt="Logo">
+  </article>
+
+  <!-- 🔹 Pickup & Delivery -->
+  <div class="d1" [class.open]="!isCollapsed">
+    <div class="d2">
+      <article>
+        <img src="https://i5.walmartimages.com/dfw/4ff9c6c9-ad46/k2-_0a671c38-d307-447c-835e-7904ab143c26.v1.png" alt="Pickup Icon">
+      </article>
+      <article class="text-content" (click)="getCurrentLocation()">
+        <h6>You're Here</h6>
+        <p>{{ currentAddress }}</p>
+      </article>
+      <i class="bi bi-chevron-down"></i>
+    </div>
+  </div>
+
+  <!-- 🔹 Nav Actions -->
+  <div class="nav-actions">
+
+    <!-- 🔍 Search -->
+    <div class="search-bar">
+      <div class="search-bar1" [class.collapsed]="isCollapsed">
+        <input
+          *ngIf="!isCollapsed"
+          type="text"
+          class="searcher"
+          placeholder="search any thing "
+          (input)="onSearchChange($event)"
+        />
+        <article class="icon" (click)="toggleSearch()">
+          <i class="bi bi-search"></i>
+        </article>
+      </div>
+    </div>
+
+   <!-- 🔔 Notification Bell -->
+<div class="d3 notification-wrapper" *ngIf="user.email"
+     (mouseenter)="showNotifications = true"
+     (mouseleave)="showNotifications = false">
+  <div class="d4">
+    <i class="bi bi-bell"></i>
+
+    <!-- 🔴 Red Dot or Count -->
+    <span *ngIf="notifications.length > 0" class="notification-count">
+      {{ notifications.length }}
+    </span>
+  </div>
+
+  <!-- Dropdown Notification List -->
+  <div class="notification-menu" *ngIf="showNotifications">
+    <p *ngIf="notifications.length === 0" class="no-notifications">
+      No new notifications
+    </p>
+
+    <ul *ngIf="notifications.length > 0">
+      <li *ngFor="let note of notifications"  (click)="goToNotification(note)">
+        {{ note.message }}
+      </li>
+    </ul>
+
+    <!-- ✅ Clear Button -->
+    <button *ngIf="notifications.length > 0"
+            class="clear-btn"
+            (click)="clearNotifications()">
+      Clear Notifications
+    </button>
+  </div>
+</div>
+
+
+    <!-- Account & Profile -->
+    <a *ngIf="!user.email" href="/login">
+      <div class="d3">
+        <div class="d4">
+          <i class="bi bi-person-slash"></i>
+          <article>
+            <p>Sign In</p>
+            <h6>Account</h6>
+          </article>
+        </div>
+      </div>
+    </a>
+
+    <a *ngIf="user.email" class="profile-wrapper">
+      <div class="d3" (mouseenter)="showMenu = true" (mouseleave)="showMenu = false">
+        <div class="d4">
+          <article>
+            <p>{{ user.username }}</p>
+          </article>
+        </div>
+
+        <div class="profile-menu" *ngIf="showMenu">
+          <button (click)="showHome()">home</button>
+          <button (click)="openProfile()">Profile</button>
+          <button (click)="showOrder()">orders</button>
+          <button (click)="downloadInvoice('DELIVERED')">invoice</button>
+          <button (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </a>
+
+    <!-- ❤️ Wishlist -->
+    <a *ngIf="user.email" href="addtocart">
+      <div class="d3"><div class="d4"><i class="bi bi-heart"></i></div></div>
+    </a>
+    <a *ngIf="!user.email" href="login">
+      <div class="d3"><div class="d4"><i class="bi bi-heart"></i></div></div>
+    </a>
+
+    <!-- 🛒 Cart -->
+    <a class="d3" *ngIf="!user.email" href="/login">
+      <div class="d4"><i class="bi bi-cart-x"></i></div>
+    </a>
+    <a href="/addtocart" *ngIf="user.email">
+      <div class="d3"><div class="d4"><i class="bi bi-cart4"></i></div></div>
+    </a>
+  </div>
+</nav>
+
+<!-- Second Navbar -->
+<nav class="navb2">
+  <div *ngIf="user.email">
+  <button (click)="showHome()">home</button>
+          <button (click)="openProfile()">Profile</button>
+          <button (click)="showOrder()">orders</button>
+          <button (click)="downloadInvoice('DELIVERED')">invoice</button>
+          <button (click)="logout()">Logout</button>
+          </div>
+  <i (click)="back()" class="bi bi-arrow-left-circle-fill"></i>
+</nav>
+
+<!-- ✅ Profile Modal Overlay -->
+<div class="profile-overlay" *ngIf="isProfileOpen" (click)="closeProfile()">
+  <div class="profile-modal" (click)="$event.stopPropagation()">
+    <app-profile (closeProfile)="closeProfile()"></app-profile>
+  </div>
+</div>

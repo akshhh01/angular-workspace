@@ -1,0 +1,89 @@
+
+<ng-container [ngSwitch]="user.role">
+  <app-admin-nav *ngSwitchCase="'ADMIN'"></app-admin-nav>
+  <app-customer-nav *ngSwitchCase="'CUSTOMER'"></app-customer-nav>
+  <app-csr-nav *ngSwitchCase="'CSR'"></app-csr-nav>
+</ng-container>
+
+<div class="ima">
+
+  <div class="dashboard-container">
+    <div class="btn-container">
+      <button class="pdf-btn" (click)="generatePdfWithCharts()">📄 Generate PDF</button>
+      <h2>📊 Analysis Dashboard</h2>
+  <div class="filter">
+    <div *ngIf="isOnFilter">
+    <label for="start-date">start Date</label>
+  <input
+  type="date"
+  name="start-date"
+  id="start-date"
+  [max]="todayStr"
+ [(ngModel)]="start"
+  required
+/>   <label for="end-date">end Date</label>
+ <input
+  type="date"
+  name="end-date"
+  id="end-date"
+  [max]="todayStr"
+ [(ngModel)]="end"
+  required
+/>
+<button (click)="filter(start,end)" (click)="isFilter()">filter</button>
+</div>
+<button *ngIf="!isOnFilter" (click)="isFilter()">filter</button>
+</div>
+  </div>
+
+
+    <!-- KPI Cards -->
+    <div class="kpi-cards">
+      <div class="kpi-card purple" *ngIf="user.role==='ADMIN'">
+        <h3>Total Users</h3>
+        <p>{{ users.length }}</p>
+      </div>
+      <div class="kpi-card pink">
+        <h3>Total Tickets</h3>
+        <p>{{ totalTicket }}</p>
+      </div>
+      <div class="kpi-card blue">
+        <h3>Total Comments</h3>
+        <p>{{ totalComment }}</p>
+      </div>
+      <div class="kpi-card green">
+        <h3>Your Comments</h3>
+        <p>{{ your }}</p>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-container">
+      <div class="chart-box" *ngIf="user.role==='ADMIN'">
+        <h4>User Roles</h4>
+        <canvas #callsChart baseChart
+          [data]="{ labels: callsLabels, datasets: [{ data: callsData, backgroundColor: callsColors }] }"
+          [type]="'pie'">
+        </canvas>
+      </div>
+
+      <div class="chart-box">
+        <h4>Ticket Status</h4>
+        <canvas #messagesChart baseChart
+          [data]="{ labels: messagesLabels, datasets: [{ data: messagesData, backgroundColor: messagesColors }] }"
+          [type]="'pie'">
+        </canvas>
+      </div>
+
+      <div class="chart-box">
+        <h4>Comments Source</h4>
+        <canvas #commentsChart baseChart
+          [data]="{ labels: commentLabels, datasets: [{ data: commentData, backgroundColor: commentColors }] }"
+          [type]="'pie'">
+        </canvas>
+      </div>
+    </div>
+
+
+  </div>
+</div>

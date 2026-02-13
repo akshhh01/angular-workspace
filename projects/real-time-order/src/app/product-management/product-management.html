@@ -1,0 +1,233 @@
+<div class="main-layout" *ngIf="!isAddProd">
+  <section class="dashboard-section">
+    <!-- Category Filter -->
+
+
+    <div class="dashboard-content">
+      <div class="products">
+        <h1>Product management</h1>
+        <div class="buttons">
+      <div class="buttons">
+  <button (click)="isAddProdut()">ADD</button>
+<!-- <button (click)="exportPDF()">📄 Export PDF</button> -->
+</div>
+        </div>
+<!-- Filters -->
+<div class="filters">
+  <label>Category:</label>
+  <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+    <option value="All">All</option>
+    <option *ngFor="let c of cates" [value]="c.name">{{ c.name }}</option>
+  </select>
+
+  <label>Stock:</label>
+  <select [(ngModel)]="stockFilter" (change)="applyFilters()">
+    <option value="all">All</option>
+    <option value="in-stock">In Stock</option>
+    <option value="out-of-stock">Out of Stock</option>
+  </select>
+  <!-- <label>is-product</label>
+   <select [(ngModel)]="isproduct" (change)="applyFilters()">
+    <option value="All">All</option>
+    <option value="inable">inable</option>
+    <option value="disable">disable</option>
+   </select> -->
+</div>
+
+        <!-- Product Grid -->
+        <div class="product-grid">
+          <div class="product-card" *ngFor="let product of paginatedProducts">
+            <img
+              [src]="'data:image/jpeg;base64,' + product.imageData"
+              alt="product img"
+            />
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="card-footer">
+              <span>{{ product.price }}/-</span>
+              <div>
+                <p>Available Stock</p>
+                <h6>{{product.stock}}</h6>
+                <button class="edit-btn" (click)="isEdit(product)">EDIT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button (click)="prevPage()" [disabled]="currentPage === 1">
+            Prev
+          </button>
+          <button
+            *ngFor="let page of [].constructor(totalPages); let i = index"
+            (click)="goToPage(i+1)"
+            [class.active]="currentPage === i+1"
+          >
+            {{i+1}}
+          </button>
+          <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Add/Edit Product Form -->
+<div class="add-product-form" *ngIf="isAddProd">
+  <div class="buttons"><button (click)="isAddProdut()">Back</button></div>
+  <h2>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h2>
+  <form #productForm="ngForm">
+    <div class="prop">
+      <div class="prop-1">
+        <div class="form-group">
+          <label for="name">Product Name</label>
+          <input
+            type="text"
+            id="name"
+            [(ngModel)]="addprod.name"
+            name="name"
+             name="name"
+            required
+            minlength="3"
+            maxlength="100"
+            #name="ngModel"
+          />
+           <div class="error" *ngIf="name.invalid && name.touched" style="color: red;">
+            <span *ngIf="name.errors?.['required']">Product name is required.</span>
+            <span *ngIf="name.errors?.['minlength']">Minimum 3 characters required.</span>
+            <span *ngIf="name.errors?.['maxlength']">Maximum 100 characters allowed.</span>
+          </div>
+        </div>
+         <div class="form-group" *ngIf="isEditMode">
+          <label for="category">Category</label>
+          <!-- Input with datalist for existing categories -->
+          <input
+            list="categoryList"
+            id="category"
+            [(ngModel)]="addprod.category"
+            name="category"
+             name="category"
+            readonly
+            minlength="2"
+            maxlength="50"
+            #category="ngModel"
+          />
+
+
+        </div>
+        <div class="form-group" *ngIf="!isEditMode">
+          <label for="category">Category</label>
+          <!-- Input with datalist for existing categories -->
+          <input
+            list="categoryList"
+            id="category"
+            [(ngModel)]="addprod.category"
+            name="category"
+             name="category"
+            required
+            minlength="2"
+            maxlength="50"
+            #category="ngModel"
+          />
+
+          <!-- Datalist shows existing categories -->
+          <datalist id="categoryList">
+            <option *ngFor="let c of cates" [value]="c.name"></option>
+          </datalist>
+          <div class="error" *ngIf="category.invalid && category.touched" style="color: red;">
+            <span *ngIf="category.errors?.['required']">Category is required.</span>
+            <span *ngIf="category.errors?.['minlength']">Minimum 2 characters required.</span>
+            <span *ngIf="category.errors?.['maxlength']">Maximum 50 characters allowed.</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="price">Price</label>
+<input
+  type="number"
+  id="price"
+  [(ngModel)]="addprod.price"
+  name="price"
+  required
+  min="1"
+  max="999999"
+  (input)="onPriceInput($event)"
+  #price="ngModel"
+/>
+<div class="error" *ngIf="price.invalid && price.touched" style="color: red;">
+  Price must be between 2 and 6 digits (1 - 999999).
+</div>
+
+        </div>
+        <div class="form-group">
+          <label for="stock">Stock</label>
+     <input
+  type="number"
+  id="stock"
+  [(ngModel)]="addprod.stock"
+  name="stock"
+  required
+  min="0"
+  max="10000"
+  (input)="onPriceInput($event)"
+  #stock="ngModel"
+/>
+<div class="error" *ngIf="stock.invalid && stock.touched" style="color: red;">
+  Stock must be 0 or more and cannot exceed 6 digits.
+</div>
+
+        </div>
+      </div>
+
+      <div class="prop-2">
+        <div class="form-group image-upload">
+          <img *ngIf="imagePreview" [src]="imagePreview" alt="Preview" />
+        </div>
+        <input
+          type="file"
+          id="image"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+        />
+        <label for="image">📷 Upload Product Image</label>
+      </div>
+    </div>
+
+   <div class="form-group full-width">
+  <label for="description">Description</label>
+  <textarea
+    id="description"
+    [(ngModel)]="addprod.description"
+    name="description"
+    #description="ngModel"
+    required
+    minlength="10"
+    maxlength="500"
+    rows="4"
+  ></textarea>
+
+  <!-- Error messages -->
+  <div class="error" *ngIf="description.invalid && description.touched" style="color: red;">
+    <span *ngIf="description.errors?.['required']">Description is required.</span>
+    <span *ngIf="description.errors?.['minlength']">
+      Description must be at least 10 characters.
+    </span>
+    <span *ngIf="description.errors?.['maxlength']">
+      Description cannot exceed 500 characters.
+    </span>
+  </div>
+</div>
+
+
+    <button
+      type="submit"
+      class="submit-btn"
+      [disabled]="!productForm.form.valid || (!selectedFile && !isEditMode)"
+      (click)="isEditMode ? updateProd() : onSubmit()"
+    >
+      {{ isEditMode ? 'Update Product' : 'Add Product' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,387 @@
+/* ---------- Container & Layout ---------- */
+.product-detail-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 15px;
+  margin-top: 20vh;
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.breadcrumb em {
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* ---------- Product Page ---------- */
+.product-page {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.image-wrapper {
+  flex: 1 1 300px;
+  max-width: 400px;
+}
+
+.image-wrapper img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* ---------- Product Details ---------- */
+.details {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.details h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.details h2 {
+  font-size: 22px;
+  color: #8a2be2;
+  margin: 5px 0 15px;
+}
+
+/* ---------- Quantity Selector ---------- */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-selector button {
+  width: 35px;
+  height: 35px;
+  font-size: 20px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  background: #f9f9f9;
+  border-radius: 5px;
+}
+
+.quantity-selector input {
+  width: 50px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+/* ---------- Action Buttons ---------- */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-to-cart {
+  background-color: #8a2be2;
+  color: #fff;
+}
+
+.buy-now {
+  background-color: #ff4500;
+  color: #fff;
+}
+
+.wishlist {
+  background-color: #f9f9f9;
+  color: #8a2be2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Product Info ---------- */
+.product-info {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #555;
+}
+
+.product-info .toggle {
+  float: right;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ---------- Related Products ---------- */
+.related-products {
+  margin-top: 40px;
+}
+
+.related-products h3 {
+  margin-bottom: 15px;
+}
+
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.product-card {
+  flex: 1 1 180px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-card h4 {
+  margin: 10px 0 5px;
+  font-size: 16px;
+}
+
+.product-card p {
+  margin: 0;
+  font-weight: bold;
+  color: #8a2be2;
+}
+
+/* ---------- Modal Overlay (Address + Payment) ---------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.address-container,
+.payment-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  position: relative;
+}
+
+.close-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ---------- Payment Options ---------- */
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #8a2be2;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ---------- Blur Background ---------- */
+.blur-background {
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal container */
+.address-container {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* Close icon */
+.close-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Modal headings */
+.address-container h3,
+.address-container h4 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Saved addresses */
+.saved-addresses {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.address-card {
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.2s all;
+  background-color: #f9f9f9;
+}
+
+.address-card:hover {
+  border-color: #8a2be2;
+  background-color: #f3e8ff;
+}
+
+.address-card input[type="radio"] {
+  margin-right: 12px;
+  margin-top: 5px;
+}
+
+.address-info p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+/* New address form */
+.address-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.address-container form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.address-container form input:focus {
+  border-color: #8a2be2;
+  outline: none;
+}
+
+.address-container form button[type="submit"] {
+  background-color: #8a2be2;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s all;
+}
+
+.address-container form button[type="submit"]:hover {
+  background-color: #6a1fb2;
+}
+
+/* Current location button */
+.current-location-btn {
+  background-color: #eee;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 14px;
+  transition: 0.2s all;
+}
+
+.current-location-btn:hover {
+  background-color: #f3f3f3;
+  border-color: #8a2be2;
+}
+
+button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+

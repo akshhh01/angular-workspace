@@ -1,0 +1,168 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<!-- Font Awesome CDN -->
+<link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<div class="shopping-cart-container" [class.blur-background]="showAddressModal">
+  <app-navbar></app-navbar>
+  <section class="home" *ngIf="!isSearching">
+    <article
+      class="slid"
+      [ngStyle]="{'background-image': 'url(' + imageUrl + ')',
+    'width' : '100%',
+    'height' : '600px'} "
+      *ngIf="!detailProd?.imageData">
+      <div class="text">
+        <h1>Incredible prices</h1>
+        <h1>on All your</h1>
+        <h1>Favorite Items</h1>
+        <p>Get more for less on selected brands</p>
+        <button (click)="viewAll()">Shop now</button>
+      </div>
+    </article>
+
+<section class="promo-section">
+  <div class="promo-card red-card">
+    <div class="promo-text">
+      <h4>Holiday Deals</h4>
+      <h2>Up to <strong>30% off</strong></h2>
+      <p>Selected Smartphone Brands</p>
+      <button (click)="viewAll()">Shop</button>
+    </div>
+  </div>
+
+  <div class="promo-card purple-card">
+    <div class="promo-text">
+      <h4>Just In</h4>
+      <h2>Take Your <strong>Sound Anywhere</strong></h2>
+      <p>Top Headphone Brands</p>
+      <button (click)="viewAll()">Shop</button>
+    </div>
+  </div>
+</section>
+
+
+
+    <section class="features">
+  <div class="feature-item">
+    <i class="fa-solid fa-motorcycle"></i>
+    <h4>Curb-side pickup</h4>
+  </div>
+
+  <div class="feature-item">
+    <i class="fa-solid fa-box-open"></i>
+    <h4>Free shipping on<br>orders over $50</h4>
+  </div>
+
+  <div class="feature-item">
+    <i class="fa-solid fa-tags"></i>
+    <h4>Low prices<br>guaranteed</h4>
+  </div>
+
+  <div class="feature-item">
+    <i class="fa-solid fa-clock-rotate-left"></i>
+    <h4>Available to<br>you 24/7</h4>
+  </div>
+</section>
+
+
+<section class="best-sellers">
+  <h2>Best Sellers</h2>
+  <div class="product-container">
+    <!-- Product Card -->
+    <div class="product">
+      <span class="badge">SALE</span>
+      <img src="https://static.wixstatic.com/media/c22c23_1752807cf4f14909a5928ba0cedb339e~mv2.jpg/v1/fill/w_364,h_364,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c22c23_1752807cf4f14909a5928ba0cedb339e~mv2.jpg" alt="JP Space Tablet">
+      <h3>JP - Space Tablet 10.4" Wi-Fi 32GB</h3>
+      <p class="price"><span class="old">$85.00</span> $70.00</p>
+    </div>
+
+    <div class="product">
+      <span class="badge">SALE</span>
+      <img src="https://static.wixstatic.com/media/c22c23_7b3b59adc71d48aea694647bfb4385b8~mv2.jpg/v1/fill/w_364,h_364,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c22c23_7b3b59adc71d48aea694647bfb4385b8~mv2.jpg" alt="Ocean Pro 11">
+      <h3>Ocean Pro 11 - 12.3" Touch Screen</h3>
+      <p class="price"><span class="old">$85.00</span> $70.00</p>
+    </div>
+
+    <div class="product">
+      <img src="https://static.wixstatic.com/media/c22c23_c25f748ee2264db6a3767d99717a2b84~mv2.jpg/v1/fill/w_364,h_364,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c22c23_c25f748ee2264db6a3767d99717a2b84~mv2.jpg" alt="Shel 50 Smart TV">
+      <h3>Shel 50" Class LED 4K UHD Smart TV</h3>
+      <p class="price">$85.00</p>
+    </div>
+
+    <div class="product">
+      <span class="badge">SALE</span>
+      <img src="https://static.wixstatic.com/media/c22c23_77a52a8e6f8b4879a6548e11a3df3613~mv2.jpg/v1/fill/w_364,h_364,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c22c23_77a52a8e6f8b4879a6548e11a3df3613~mv2.jpg" alt="Fitboot Inspire">
+      <h3>Fitboot Inspire Fitness Tracker</h3>
+      <p class="price"><span class="old">$85.00</span> $70.00</p>
+    </div>
+  </div>
+  <button (click)="viewAll()">View all</button>
+</section>
+
+<div class="shop-container">
+  <h1 class="shop-title">Shop by Category</h1>
+  <div class="category-grid">
+<div class="category-col" *ngFor="let cat of categories; let i = index" (click)="showProducts(cat)">
+  <div class="category-circle">
+    <img *ngIf="cat.image" [src]="'data:image/jpeg;base64,' + cat.image" alt="{{cat.name}}" />
+    <span *ngIf="cat.icon" class="category-icon">{{cat.icon}}</span>
+  </div>
+  <div class="category-label">{{cat.name}}</div>
+</div>
+  </div>
+</div>
+
+<footer class="footer-container">
+  <div class="footer-top">
+    <div class="footer-col">
+      <h2 class="footer-title">Store Location</h2>
+      <p>500 Terry Francine Street</p>
+      <p>San Francisco, CA 94158</p>
+      <p>Email: user&#64;mysite.com</p> <!-- Correctly encoded @ -->
+      <p>123-456-7890</p>
+
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Shop</h2>
+      <a href="#">Shop All</a>
+      <a href="#">Computers</a>
+      <a href="#">Tablets</a>
+      <a href="#">Drones & Cameras</a>
+      <a href="#">Audio</a>
+      <a href="#">Mobile</a>
+      <a href="#">T.V & Home Cinema</a>
+      <a href="#">Wearable Tech</a>
+      <a href="#">Sale</a>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Customer Support</h2>
+      <a href="#">Contact Us</a>
+      <a href="#">Help Center</a>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Policy</h2>
+      <a href="#">Shipping & Returns</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Payment Methods</a>
+      <a href="#">FAQ</a>
+    </div>
+  </div>
+</footer>
+</section>
+<section *ngIf="isSearching" class="search-results">
+  <h2>Search Results</h2>
+  <div *ngIf="filteredProducts.length > 0; else noResults" class="product-container">
+    <div class="product" *ngFor="let p of filteredProducts" (click)="getDetail(p)">
+      <img [src]="'data:image/jpeg;base64,' + p.imageData" alt="{{ p.name }}" />
+      <h3>{{ p.name }}</h3>
+      <p class="price">${{ p.price }}</p>
+    </div>
+  </div>
+
+  <ng-template #noResults>
+    <p class="no-results">No products found.</p>
+  </ng-template>
+</section>
+</div>

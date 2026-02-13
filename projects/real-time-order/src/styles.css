@@ -1,0 +1,35 @@
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background-color: #ffffff;
+    padding: 0.8rem 1.5rem;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    color: #007bff;
+}
+
+.navbar .nav-link {
+    color: #333;
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+    color: #007bff;
+}
+
+.navbar .btn-outline-success {
+    font-weight: 500;
+}
+
+.navbar .bi-cart-fill {
+    font-size: 1.4rem;
+}
+
+.navbar .badge {
+    font-size: 0.8rem;
+}

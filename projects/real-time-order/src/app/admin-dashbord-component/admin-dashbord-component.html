@@ -1,0 +1,322 @@
+<div class="dashboard-container" [class.open]="!isCollapsed">
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <i class="icon dashboard-icon"></i>
+      <h2>Dashboard</h2>
+      </div>
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="#" class="nav-link" (click)="scrollToSection('home'); $event.preventDefault()">
+          <i class="icon home-icon"></i>
+          <span>Home</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link" (click)="scrollToSection('analytics'); $event.preventDefault()">
+          <i class="icon analytics-icon"></i>
+          <span>Analytics</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link" (click)="scrollToSection('product'); $event.preventDefault()">
+          <i class="icon products-icon"></i>
+          <span>Products</span>
+        </a>
+      </li>
+
+<li class="nav-item">
+    <a href="#" class="nav-link" (click)="scrollToSection('orders'); $event.preventDefault()">
+        <i class="icon orders-icon"></i>
+        <span>Orders</span>
+    </a>
+</li>
+      <li class="nav-item">
+        <a href="#" class="nav-link" (click)="scrollToSection('user'); $event.preventDefault()">
+          <i class="icon customers-icon"></i>
+          <span>Customers</span>
+        </a>
+      </li>
+    </ul>
+
+    <ul class="nav-menu2">
+      <li class="nav-item">
+        <a href="#" class="nav-link" (click)="scrollToSection('orders'); $event.preventDefault()">
+          <i class="icon settings-icon"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+      <li class="nav-item" >
+        <a href="/logout" class="nav-link">
+          <i class="icon logout-icon"></i>
+          <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <header class="header">
+<div class="header-left">
+  <div class="filter-box" *ngIf="isopen=='home'">
+    <div class="filter-group">
+      <label>Start Date</label>
+      <input
+        type="date"
+        [(ngModel)]="startDate"
+        (change)="applyDateFilter()"
+        [max]="today" />
+    </div>
+    <div class="filter-group">
+      <label>End Date</label>
+      <input
+        type="date"
+        [(ngModel)]="endDate"
+        (change)="applyDateFilter()"
+        [max]="today" />
+    </div>
+    <button (click)="downloadPDF(); downloadTextPDF()">
+ <i class="bi bi-file-earmark-arrow-down"></i>
+  </button>  </div>
+</div>
+
+
+  <div class="header-right">
+
+ <div class="notification-bell" [title]="notifications.length + ' notifications'">
+
+  <i class="bell-icon">🔔</i>
+
+  <!-- 🔴 Badge -->
+  <span class="badge" *ngIf="notifications.length > 0">{{ notifications.length }}</span>
+
+  <!-- 🔽 Notification Dropdown -->
+  <div class="notification-menu" (click)="$event.stopPropagation()">
+    <ul>
+      <li *ngFor="let note of notifications"
+          (click)="goToNotification(note)"
+          class="notification-item">
+        <div class="message">{{ note.message }}</div>
+        <small class="time">{{ note.createdAt | date:'short' }}</small>
+      </li>
+
+      <li *ngIf="notifications.length === 0" class="no-notify">No notifications</li>
+    </ul>
+
+    <!-- ✅ Clear Button -->
+    <button *ngIf="notifications.length > 0"
+            class="clear-btn"
+            (click)="clearNotifications()">
+      Clear Notifications
+    </button>
+  </div>
+</div>
+
+
+
+
+    <!-- User Profile -->
+    <div class="user-profile" (mouseenter)="showMenu = true" (mouseleave)="showMenu = false">
+      <img src="https://media.istockphoto.com/id/610003972/vector/vector-businessman-black-silhouette-isolated.jpg?s=612x612&w=0&k=20&c=Iu6j0zFZBkswfq8VLVW8XmTLLxTLM63bfvI6uXdkacM=" alt="Profile" class="profile-img">
+      <div class="user-info">
+        <span class="user-name">{{currentuser?.username}}</span>
+        <span class="user-email">{{currentuser?.email}}</span>
+      </div>
+      <i class="dropdown-icon"></i>
+      <div class="profile-menu" *ngIf="showMenu">
+        <button (click)="openProfile()">Profile</button>
+        <button (click)="logOut()">Logout</button>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+
+    <div id="home" class="dashboard-content" *ngIf="isopen=='home'">
+
+
+
+<!-- Wrap this in an identifiable container for PDF capture -->
+<div id="stats-section" class="stats-section">
+
+  <!-- Loop through each stat card -->
+  <div class="stat-card total-sales" *ngFor="let stat of statCards; let i = index">
+    <div class="stat-header">
+      <h3>{{ stat.title }}</h3>
+    </div>
+
+    <div class="stat-value">
+      {{ formatNumber(stat.value) }}
+    </div>
+
+    <!-- Complete Sales: show Delivered & Returned -->
+    <div class="status-breakdown" *ngIf="i === 2 && stat.chartData">
+      <div *ngFor="let s of ['DELIVERED','RETURNED']" class="status-row">
+        <span class="status-name">{{ s }}</span>
+        <span class="status-value">{{ formatNumber(stat.chartData[s] || 0) }}</span>
+      </div>
+    </div>
+
+    <!-- Total Sales: show all statuses -->
+    <div class="status-breakdown" *ngIf="i === 0 && stat.chartData">
+      <div *ngFor="let s of ['PLACED','PACKED','SHIPPED','DELIVERED','RETURNED']" class="status-row">
+        <span class="status-name">{{ s }}</span>
+        <span class="status-value">{{ formatNumber(stat.chartData[s] || 0) }}</span>
+      </div>
+    </div>
+
+    <!-- Mini chart line (for styling only) -->
+    <div class="mini-chart" *ngIf="i > 0">
+      <div class="chart-line"></div>
+    </div>
+  </div>
+
+
+</div>
+
+
+
+<div class="card">
+  <div class="donut-container">
+    <canvas id="sessionsDonutChart"></canvas>
+    <div class="center-label">
+      <span class="count">{{ totalSessions }}</span>
+      <span class="sessions">Total</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item" *ngFor="let c of categories; let idx = index">
+      <span class="legend-color"
+            [style.background]="generateColors(categories.length)[idx]"></span>
+      {{ c }}
+      <span class="legend-value">{{ categoryItem[idx] }}</span>
+    </div>
+  </div>
+</div>
+      <div class="featured-products">
+        <h3>Recent Products</h3>
+        <div class="products-grid">
+          <div class="product-card" *ngFor="let product of featuredProducts" (click)="getRecentProduct(product)">
+            <div class="product-image">
+              <img [src]="'data:image/jpeg;base64,' + product.imageData" [alt]="product.name">
+            </div>
+            <div class="product-info">
+              <h4>{{ product.name }}</h4>
+              <span class="sales-count">{{ formatNumber(product.stock) }} Stock</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="recent-sales">
+        <h3>Recent sales</h3>
+        <div class="sales-table">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Ammount</th>
+                <th>type</th>
+                <th>status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let sale of recentSales" (click)="getRecentOrder(sale)">
+                <td>{{ sale.id }}</td>
+                <td>{{ sale.userName }}</td>
+                <td>{{ sale.totalAmmount }}</td>
+                <td>{{ sale.paymentType }}</td>
+                <td>{{ sale.status }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="low-stock-dashboard">
+        <h3>Low Stock alert</h3>
+        <div class="sales-table">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+           <tr *ngFor="let product of lowStockProduct" (click)="getRecentProduct(product)">
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>
+                    {{ product.stock }}
+                </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+ <div class="website-traffic">
+  <div class="traffic-header">
+    <h3>Website Traffic</h3>
+  </div>
+
+  <div class="traffic-chart">
+    <div class="chart-bars">
+      <div class="bar-group">
+        <div class="bar visitors-total" style="height: 100%"></div>
+        <div class="bar visitors-purchases"
+             [style.height.%]="getSigninPercentage()">
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-labels">
+      <div class="label-group">
+        <span class="label-text">Total Visitors</span>
+        <span class="label-value">{{ visitor }}</span>
+      </div>
+
+      <div class="label-group">
+        <span class="label-text">Sign-ins</span>
+        <span class="label-value">{{ signIn }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+    <div id="dashboard-pdf">
+<div id="orders" class="dashboard-content" *ngIf="isopen=='orders'">
+    <div class="main-order">
+        <app-order-component></app-order-component>
+    </div>
+</div>
+<div class="dashboard-content" *ngIf="isopen=='product'">
+  <div id="product" class="main-order">
+        <app-product-management></app-product-management>
+    </div>
+</div>
+<div id="user" class="dashboard-content" *ngIf="isopen=='user'">
+  <div class="main-order">
+        <app-user-management></app-user-management>
+    </div>
+</div>
+<div id="analytics" class="dashboard-content" *ngIf="isopen=='analytics'">
+  <div class="main-order">
+        <app-customer-dashbord></app-customer-dashbord>
+    </div>
+</div>
+<div id="orderItem" class="dashboard-content" *ngIf="isopen=='orderItem'">
+  <div class="main-order">
+        <app-order-item></app-order-item>
+    </div>
+</div>
+</div>
+</main>
+</div>
+<div class="profile-overlay" *ngIf="isProfileOpen" (click)="closeProfile()">
+  <div class="profile-modal" (click)="$event.stopPropagation()">
+    <app-profile (closeProfile)="closeProfile()"></app-profile>
+  </div>
+</div>

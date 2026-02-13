@@ -1,0 +1,12 @@
+<!-- <div class="mt-4" *ngIf="isdelete"> -->
+<div class="container">
+      <form> <div class="form-group">
+        <label for="">Enter id</label><br>
+        <input type="text" name="id" [(ngModel)]="id" class="form control"/><br><br>
+        <button class="btn btn-secondary" (click)="deleteStudent(id)">delete</button>
+      </div>
+      </form>
+      <div *ngIf="error" class="alert alert-info empty">{{error}}</div>
+      </div>
+      <!-- </div> -->
+

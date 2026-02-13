@@ -1,0 +1,29 @@
+  <div class="container">
+   <div class="row mt-4">
+     <div class="col-6">
+       <form>
+        <div class="form-group">
+         <label for="">Enter id</label><br>
+         <input type="text" name="id" [(ngModel)]="student.id" class="form control"/><br><br>
+       </div>
+       <div class="form-group">
+         <label for="">Enter Name</label><br>
+         <input type="text" name="name" [(ngModel)]="student.name" class="form control"/><br><br>
+       </div>
+       <div class="form-group">
+         <label for="">Enter mobile</label><br>
+         <input type="text" name="mobile" [(ngModel)]="student.mobile" class="form control"/><br><br>
+       </div>
+       <div class="form-group">
+         <label for="">Enter fees</label><br>
+         <input type="text" name="fees" [(ngModel)]="student.fees" class="form control"/><br><br>
+       </div>
+       <div class="form-group">
+         <label for="">Enter address</label><br>
+         <input type="text" name="address" [(ngModel)]="student.address" class="form control"/><br><br>
+       </div>
+       <button class="btn btn-secondary" (click)="updateStudents()">update</button>
+       </form>
+     </div>
+   </div>
+   <div *ngIf="error" class="alert alert-info empty">{{error}}</div> </div>

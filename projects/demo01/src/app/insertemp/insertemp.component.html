@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="row mt-4">
+    <div class="col-6">
+      <div class="form-group">
+        <label for="">Enter id</label>
+        <input type="text" [(ngModel)]="employee.id" class="form control"/>
+      </div>
+      <div class="form-group">
+        <label for="">Enter First name</label>
+        <input type="text" [(ngModel)]="employee.name" class="form control"/>
+      </div>
+      <div class="form-group">
+        <label for="">Enter salary</label>
+        <input type="text" [(ngModel)]="employee.salary" class="form control"/>
+      </div>
+      <div class="form-group">
+        <label for="">Enter address </label>
+        <input type="text" [(ngModel)]="employee.address" class="form control"/>
+      </div>
+      <button class="btn btn-success" (click)="saveEmployee(employee)">Submit</button>
+         {{response}}
+    </div>
+  </div>
+</div>

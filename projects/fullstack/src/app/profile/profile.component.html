@@ -1,0 +1,59 @@
+<div *ngIf="user.role=='ADMIN'">
+<app-admin-nav></app-admin-nav></div>
+<div *ngIf="user.role=='CUSTOMER'">
+<app-customer-nav></app-customer-nav></div>
+<div *ngIf="user.role=='CSR'">
+<app-csr-nav></app-csr-nav></div>
+<section *ngIf="!isEditMode">
+  <div class="d1">
+    <h2>your details</h2>
+  </div>
+  <div class="d2">
+    <article>
+      <label for="id">id :</label>
+      <input type="text" [value]="user.id" readonly>
+    </article>
+    <article>
+      <label for="id">name :</label>
+      <input type="text" [(ngModel)]="user.name" name="name" [value]="user.name" readonly>
+    </article>
+    <article>
+      <label for="id">email :</label>
+      <input type="text" [(ngModel)]="user.email" [value]="user.email" readonly>
+    </article>
+
+    <article>
+      <label for="id">number :</label>
+      <input type="text" [(ngModel)]="user.mobile" [value]="user?.mobile" readonly>
+    </article>
+    <article>
+      <label for="id">role :</label>
+      <input type="text" [value]="user?.role" disabled>
+    </article>
+    <article class="btn1">
+      <button class="btn1" (click)="done()">Done</button>
+      <button class="btn2" (click)="editMode()">Edit</button>
+      <!-- <button class="btn2" (click)="saveChange()">save changes</button> -->
+    </article>
+  </div>
+  <div>{{message}}</div>
+</section>
+
+<section *ngIf="isEditMode">
+ <div class="d1">
+    <h2>change your details</h2>
+  </div>
+   <div class="d3">
+  <article>
+      <label for="id">name :</label>
+      <input type="text" [(ngModel)]="user.name" name="name" [value]="user.name" required>
+    </article>
+     <article>
+      <label for="id">number :</label>
+      <input type="text" [(ngModel)]="user.mobile" [value]="user?.mobile" required>
+    </article>
+    <article class="btn1">
+      <button class="btn3" (click)="saveChange()">Done</button>
+    </article>
+    </div>
+</section>

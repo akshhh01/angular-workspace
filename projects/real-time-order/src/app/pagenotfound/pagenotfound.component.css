@@ -1,0 +1,26 @@
+.not-found-container {
+  text-align: center;
+  padding: 50px;
+  font-family: Arial, sans-serif;
+}
+
+.not-found-container h1 {
+  font-size: 3rem;
+  color: #d9534f;
+}
+
+.not-found-container p {
+  margin: 20px 0;
+}
+
+.back-home {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.back-home:hover {
+  background: #0056b3;
+}

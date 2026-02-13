@@ -1,0 +1,61 @@
+<!-- <p>employee works!</p>
+<div class="container">
+  <div class="class 6">
+    <div class="col 3">
+      <h3 class="center group">Registration form MVC </h3>
+      <div class="form group">
+        <label for="">Enter First name</label>
+        <input type="text" [(ngModel)]="firstname" class="form control"/>
+      </div>
+      <div class="form group">
+        <label for="">Enter last name</label>
+        <input type="text" [(ngModel)]="lastname" class="form control"/>
+      </div>
+      <div class="form group">
+        <label for="">Enter email name</label>
+        <input type="text" [(ngModel)]="email" class="form control"/>
+      </div>
+      <div class="form group">
+        <label for="">Enter city name</label>
+     <select [(ngModel)]="city" class="form control">
+      <option>Indore</option>
+      <option>Dewas</option>
+      <option>Khargone</option>
+      <option>Bhopal</option>
+     </select>
+      </div>
+    </div>
+    <div class="col 6">
+      <div class="mt 4">
+        <dl>
+          <dt>first Name</dt>
+          <dd>{{firstname}}</dd>
+          <dt>last Name</dt>
+          <dd>{{lastname}}</dd>
+          <dt>email Name</dt>
+          <dd>{{email}}</dd>
+          <dt>city Name</dt>
+          <dd>{{city}}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div> -->
+<div class="col-3">
+<div class="mt-4">
+  <dl>
+    <dt>Title</dt>
+    <dd>{{product.title}}</dd>
+    <dt>price</dt>
+    <dd>{{product.price}}</dd>
+    <dt>description</dt>
+    <dd>{{product.description}}</dd>
+    <dt>category</dt>
+    <dd>{{product.category}}</dd>
+    <dt>image</dt>
+    <dd><img [src]="product.image"width="300"></dd>
+  </dl>
+  <button (click)="previousMethod()">previous</button>
+  <button (click)="nextMethod()">next</button>
+</div>
+</div>

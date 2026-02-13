@@ -1,0 +1,359 @@
+.orders-container {
+  display: flex;
+  background: #f7f7f7;
+  max-height: 70vh;
+  font-family: 'Inter', sans-serif;
+  margin-top: 15vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #fff;
+  padding: 32px 0;
+  border-right: 1px solid #eee;
+}
+
+.sidebar-title {
+  margin: 16px 0;
+  font-weight: 600;
+  color: #b190b7;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 24px 32px;
+  font-size: 18px;
+  color: #ae91b6;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sidebar li:hover {
+  color: #a36ba3;
+}
+
+.sidebar .active {
+  color: #a36ba3;
+  font-weight: bold;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 54px 40px;
+}
+
+.breadcrumb {
+  color: #868686;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.orders-table {
+  width: 100%;
+  background: #fff;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 18px 12px;
+  text-align: left;
+}
+
+.orders-table th {
+  color: #7b7e83;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.orders-table td a {
+  color: #a36ba3;
+  text-decoration: none;
+}
+
+.orders-table tr {
+  border-bottom: 1px solid #eee;
+}
+
+.view-btn,
+.next-btn {
+  background: #666;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.view-btn:hover,
+.next-btn:hover {
+  background: #444;
+}
+
+.next-btn {
+  display: block;
+  margin: 24px 0 0 auto;
+}
+
+.cancel-btn {
+  background: #d9534f;
+  /* red */
+  color: #fff;
+}
+
+.cancel-btn:hover {
+  background: #c9302c;
+}
+
+.return-btn {
+  background: #f0ad4e;
+  /* orange */
+  color: #fff;
+}
+
+.return-btn:hover {
+  background: #ec971f;
+}
+
+.filters {
+  margin-bottom: 20px;
+}
+
+.filters label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.filters select {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: none;
+  background: #666;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* Cancel button styling */
+button.cancel-btn {
+  background-color: #e74c3c;
+  /* Red */
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button.cancel-btn:hover {
+  background-color: #c0392b;
+  /* Dark red */
+}
+
+/* Return button styling */
+button.return-btn {
+  background-color: #f39c12;
+  /* Orange */
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button.return-btn:hover {
+  background-color: #d35400;
+  /* Dark orange */
+}
+
+/* ===== Buttons ===== */
+.cancel-btn {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cancel-btn:hover {
+  background-color: #e60000;
+}
+
+.return-btn {
+  background-color: #ffc107;
+  color: black;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.return-btn:hover {
+  background-color: #e0a800;
+}
+
+.view-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background-color: #0056b3;
+}
+
+.back-btn {
+  background-color: #6c757d;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+}
+
+/* ===== Orders Table ===== */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.orders-table th,
+.orders-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.orders-table th {
+  background-color: #f8f9fa;
+}
+
+/* Container for the steps */
+.process-flow {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+/* Each step */
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  min-width: 80px;
+}
+
+/* Step icon */
+.step .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 5px;
+  color: #fff;
+  font-size: 18px;
+  transition: background-color 0.3s;
+}
+
+/* Completed step */
+.step.completed .icon {
+  background-color: #4caf50;
+  /* Green */
+}
+
+/* Pending step */
+.step.pending .icon {
+  background-color: #ccc;
+  /* Gray */
+}
+
+/* Step label */
+.step .label {
+  font-size: 12px;
+  font-weight: 500;
+  max-width: 80px;
+  word-wrap: break-word;
+}
+
+/* Connector between steps */
+.connector {
+  height: 4px;
+  flex: 1;
+  background-color: #4caf50;
+  /* Green */
+  margin: 0 5px;
+  align-self: center;
+}
+
+/* Dotted connector for pending */
+.connector.dotted {
+  background: repeating-linear-gradient(to right,
+      #ccc,
+      #ccc 4px,
+      transparent 4px,
+      transparent 8px);
+}
+
+/* Optional: make it responsive */
+@media (max-width: 600px) {
+  .process-flow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .connector {
+    width: 4px;
+    height: 40px;
+    margin: 5px 0;
+  }
+}

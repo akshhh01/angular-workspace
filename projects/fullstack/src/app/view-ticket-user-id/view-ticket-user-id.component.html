@@ -1,0 +1,60 @@
+
+
+  <app-admin-nav></app-admin-nav>
+
+
+
+<body>
+  <div class="container">
+    <header>
+      <h1>user Tickets</h1>
+    </header>
+
+
+
+    <!-- Tickets list -->
+    <div *ngIf="tickets && tickets.length > 0">
+      <div class="ticket-list">
+        <div class="ticket-card" *ngFor="let item of tickets">
+          <div class="ticket-header">
+            <a [href]="'ticket-detail.html?id=' + item.id" class="ticket-title">{{ item.subject }}</a>
+            <span class="ticket-status status-open">{{ item.status }}</span>
+          </div>
+          <div class="ticket-meta">
+            <span>#TKT-{{ item.id }}</span>
+            <span>{{ item.createdAt}}</span>
+          </div>
+          <p class="ticket-excerpt">
+            {{ item.description }}...
+          </p>
+          <div class="ticket-footer">
+            <span class="priority" [ngClass]="'priority-' + item.priority.toLowerCase()">
+              {{ item.priority }} Priority
+            </span>
+             <div class="comment">
+            <button (click)="addComment(item)">💬</button>
+          </div>
+          <div><span>
+                created-by  {{item.createdBy}}
+              </span></div>
+          </div>
+        <!-- Only show button if status is PENDING -->
+<div *ngIf="item.status === 'PENDDING'">
+  <div class="assignTo">
+    <button (click)="assignTo(item)">AssignTo</button>
+  </div>
+</div>
+
+
+
+        </div >
+
+      </div>
+    </div>
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="tickets && tickets.length === 0">
+      <h3>No tickets found</h3>
+      <p>You haven't created any tickets yet. Click the button above to create your first ticket.</p>
+    </div>
+  </div>
+</body>

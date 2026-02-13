@@ -1,0 +1,266 @@
+
+
+ .main-order{
+  max-width: 100%;
+  background-color: #1a1a1a;
+}
+
+
+
+.header h3 {
+  margin-left: 50px;
+  padding-top: 40px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+}
+
+
+.filter{
+   width: 100%;
+  background-color: #1a1a1a;
+  max-height: 50px;
+   height: 50px;
+    border-bottom: 1px solid #000000;
+  display: flex;
+}
+
+.filter-row {
+    background: #2d2d2d;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 10px;
+   border: 1px solid #333;
+  border-radius: 6px;
+  /* margin-bottom: 15px; */
+  padding: 4px 4px;
+
+}
+
+.stat-select {
+  background: #2d2d2d;
+  border:none;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #888;
+ appearance: base-select;
+
+}
+
+.stat-select option {
+        /* background-color: #fff; */
+        /* color: #333; */
+        padding: 5px 10px;
+    }
+
+
+.filter-row label {
+font-size: 12px;
+  color: #888;
+}
+/* .stat-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: -10px;
+  margin-bottom: 15px;
+  width: 100px;
+    background: #2d2d2d;
+     border: 1px solid #333;
+     border-radius: 6px;
+
+}
+
+.stat-select {
+  border: none;
+  background: #2d2d2d;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #888;
+}
+
+.stat-select-wrapper label {
+  color: #f8fcff;
+  font-size: 14px;
+} */
+
+.recent-sales {
+  grid-area: sales;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 24px;
+  /* box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); */
+   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid #333;
+}
+/* Pagination Container */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+/* Pagination Buttons */
+.pagination button {
+  background-color: #2d2d2d;
+  border: 1px solid #444;
+  color: #888;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover {
+  background-color: #444;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Active Page Button */
+.pagination button.active {
+  background-color: #ff0808;
+  color: #fff;
+  border-color: #ff0808;
+}
+
+/* Disabled Buttons */
+.pagination button:disabled {
+  background-color: #1a1a1a;
+  border-color: #333;
+  color: #555;
+  cursor: not-allowed;
+}
+
+.disabled {
+  pointer-events: none; /* Prevent any click or hover */
+  cursor: not-allowed;  /* Show not-allowed cursor */
+  opacity: 0.5;         /* Optional: visually grey out */
+}
+
+
+.recent-sales h3 {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.sales-table {
+  overflow-x: auto;
+}
+
+.sales-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sales-table th,
+.sales-table td {
+  padding: 20px 5px;
+  text-align: left;
+  border-bottom: 1px solid #ff0808;
+  font-size: 12px;
+}
+
+.sales-table th {
+  background: #282828;
+  /* font-weight: 600; */
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sales-table td {
+  color: #ffffff;
+}
+
+.sales-table tr:hover {
+  background-color: #29313a;
+}
+
+
+
+.update-status{
+  background: #2d2d2d;
+  border:none;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #888;
+ appearance: base-select;
+}
+
+option {
+       color: #fff;
+        /* color: #333; */
+        padding: 5px 10px;
+    }
+
+/* Buttons Styling */
+button {
+  background-color: #4CAF50; /* Green */
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #45a049;
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 4px #4CAF50;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Style for the 3-dot icon cell */
+td i.bi-three-dots-vertical {
+  cursor: pointer;
+  font-size: 18px;
+  color: #ffffff; /* default gray */
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effect */
+td i.bi-three-dots-vertical:hover {
+  color: #000;   /* darker on hover */
+  transform: scale(1.2); /* little zoom effect */
+}
+
+
+
+ i.bi-three-dots-vertical {
+  padding: 6px;
+  border-radius: 50%;
+}
+
+td i.bi-three-dots-vertical:hover {
+  background: rgba(0, 0, 0, 0.10);
+}

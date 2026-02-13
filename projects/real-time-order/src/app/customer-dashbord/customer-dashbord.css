@@ -1,0 +1,23 @@
+/* Styling the body to center the chart */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #f0f0f0;
+}
+
+/* Pie chart styling */
+.pie-chart {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  position: relative;
+  background: conic-gradient(
+    red 0% 25%,     /* Red part */
+    green 25% 50%,  /* Green part */
+    blue 50% 75%,   /* Blue part */
+    yellow 75% 100% /* Yellow part */
+  );
+}

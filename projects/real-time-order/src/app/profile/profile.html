@@ -1,0 +1,23 @@
+<div class="profile-container">
+  <h2>Edit Profile</h2>
+  <form (ngSubmit)="updateProfile()" #profileForm="ngForm">
+    <div>
+      <label>Username:</label>
+      <input type="text" [(ngModel)]="user.username" name="username" required />
+    </div>
+
+    <div>
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="user.email" name="email" readonly />
+    </div>
+     <div>
+      <label>role:</label>
+      <input type="email" [(ngModel)]="user.role" name="role" readonly />
+    </div>
+
+    <div class="buttons">
+      <button type="submit">Save</button>
+      <button type="button" (click)="close()">Cancel</button>
+    </div>
+  </form>
+</div>

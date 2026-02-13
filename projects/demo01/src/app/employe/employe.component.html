@@ -1,0 +1,104 @@
+<p>employe works!</p>
+<div class="container">
+  <div class="class 6">
+    <div class="col 3">
+      <h3 class="center group">Registration form MVC </h3>
+      <div class="form group">
+        <label for="">Enter First name</label>
+        <input type="text" [(ngModel)]="firstname" class="form control"/>
+      </div>
+      <div class="form group">
+        <label for="">Enter last name</label>
+        <input type="text" [(ngModel)]="lastname" class="form control"/>
+      </div>
+      <div class="form group">
+        <label for="">Enter email name</label>
+        <input type="text" [(ngModel)]="email" class="form control"/>
+      </div>
+      <div class="form group">
+        <label for="">Enter city name</label>
+     <select [(ngModel)]="city" class="form control">
+      <option>Indore</option>
+      <option>Dewas</option>
+      <option>Khargone</option>
+      <option>Bhopal</option>
+     </select>
+      </div>
+    </div>
+
+
+    <div class="col-3">
+      <div class="mt-4">
+        <dl>
+          <dt>Title</dt>
+          <dd>{{product.title}}</dd>
+          <dt>price</dt>
+          <dd>{{product.price}}</dd>
+          <dt>description</dt>
+          <dd>{{product.description}}</dd>
+          <dt>category</dt>
+          <dd>{{product.category}}</dd>
+          <dt>image</dt>
+          <dd><img [src]="product.image"width="300"></dd>
+        </dl>
+        <button (click)="previousMethod()">previous</button>
+        <button (click)="nextMethod()">next</button>
+      </div>
+      </div>
+      <div>
+        <h2>Using CurrencyPipe</h2>
+        <p>Price: {{ price | currency }}</p>
+        <p>Price: {{ price | currency:'EUR':'symbol-narrow':'4.2-2' }}</p>
+      </div>
+
+      <div>
+        <h2>Using DatePipe</h2>
+        <p>Current date: {{ currentDate | date }}</p>
+        <p>Current date: {{ currentDate | date:'fullDate' }}</p>
+        <p>Current date: {{ currentDate | date:'short' }}</p>
+      </div>
+
+
+
+      <div>
+        <h2>Using JsonPipe</h2>
+        <pre>{{ myObject | json }}</pre>
+      </div>
+      <div>
+        <h2>Using LowerCasePipe</h2>
+        <p>Original String: {{ myString }}</p>
+        <p>Lowercased String: {{ myString | lowercase }}</p>
+      </div>
+      <div>
+        <h2>Using UpperCasePipe</h2>
+        <p>Original String: {{ myString }}</p>
+        <p>Uppercased String: {{ myString | uppercase }}</p>
+      </div>
+
+      <div>
+        <h2>Using PercentPipe</h2>
+        <p>Original Number: {{ myNumber }}</p>
+        <p>Percentage Value: {{ myNumber | percent }}</p>
+      </div>
+      <div>
+        <h2>Using SlicePipe on Array</h2>
+        <p>Original Array: {{ myArray }}</p>
+        <p>Sliced Array: {{ myArray | slice:3:4 }}</p>
+      </div>
+      <div>
+        <h2>Using SlicePipe on String</h2>
+        <p>Original String: {{ myString1 }}</p>
+        <p>Sliced String: {{ myString1 | slice:0:20 }}</p>
+      </div>
+      <h2>Using TitleCasePipe</h2>
+      <p>Original String: {{ myString }}</p>
+      <p>Transformed String: {{ myString | titlecase }}</p>
+
+      <h2>Using AsyncPipe with Observable</h2>
+      <p>{{ myObservable$ | async }}</p>
+      <h2>Using AsyncPipe with Promise</h2>
+      <p>{{ myPromise$ | async }}</p>
+      <h2>Using Custom Pipe</h2>
+      <ul>
+        <li *ngFor="let value of values | filterByLength: 5">{{ value }}</li>
+      </ul>

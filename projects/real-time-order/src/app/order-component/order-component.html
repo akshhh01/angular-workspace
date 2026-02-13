@@ -1,0 +1,152 @@
+<div class="main-order">
+  <div class="header"><h3>Orders</h3></div>
+
+  <div class="filter">
+    <!-- Status Filter -->
+    <div class="filter-row">
+      <label>Status:</label>
+      <select class="stat-select" [(ngModel)]="selectstatus" (change)="getOrderByStatus()">
+        <option value="">Select Status</option>
+        <option value="All">All</option>
+        <option value="PLACED">Placed</option>
+        <option value="PACKED">Packed</option>
+        <option value="SHIPPED">Shipped</option>
+        <option value="DELIVERED">Delivered</option>
+      </select>
+    </div>
+
+    <!-- From Date -->
+    <div class="filter-row">
+      <label>From Date:</label>
+      <select class="stat-select" [(ngModel)]="fromYear" (change)="updateDays('from')">
+        <option value="">Year</option>
+        <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+      </select>
+
+      <select class="stat-select" [(ngModel)]="fromMonth" (change)="updateDays('from')" [disabled]="!fromYear">
+        <option value="">Month</option>
+        <option *ngFor="let m of months; let i=index"
+                [value]="i + 1"
+                [disabled]="disableFutureMonth(fromYear, i + 1, 'from')">
+          {{ m }}
+        </option>
+      </select>
+
+      <select class="stat-select" [(ngModel)]="fromDay" (change)="getRange()" [disabled]="!fromMonth">
+        <option value="">Day</option>
+        <option *ngFor="let d of fromDays" [value]="d">{{ d }}</option>
+      </select>
+    </div>
+
+    <!-- To Date -->
+    <div class="filter-row">
+      <label>To Date:</label>
+      <select class="stat-select" [(ngModel)]="toYear" (change)="updateDays('to')">
+        <option value="">Year</option>
+        <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+      </select>
+
+      <select class="stat-select" [(ngModel)]="toMonth" (change)="updateDays('to')" [disabled]="!toYear">
+        <option value="">Month</option>
+        <option *ngFor="let m of months; let i=index"
+                [value]="i + 1"
+                [disabled]="disableFutureMonth(toYear, i + 1, 'to')">
+          {{ m }}
+        </option>
+      </select>
+
+      <select class="stat-select" [(ngModel)]="toDay" (change)="getRange()" [disabled]="!toMonth">
+        <option value="">Day</option>
+        <option *ngFor="let d of toDays" [value]="d">{{ d }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Orders Table -->
+  <div class="recent-sales">
+    <div class="sales-table" *ngIf="!isitem">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Update</th>
+            <th>items</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of pagedOrders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.userName }}</td>
+            <td>{{ order.createAt | date:'short' }}</td>
+            <td>{{ order.totalAmmount }}</td>
+<td [ngStyle]="{'color': getStatusColor(order.status)}">
+  {{ order.status }}
+</td>
+<td *ngIf="isUpdateId === order.id">
+  <select class="update-status"
+          [(ngModel)]="order.status"
+          (change)="updateStatus(order, $event.target.value)"
+          [disabled]="!getNextStatuses(order.status)">
+    <option *ngIf="getNextStatuses(order.status)"
+            [value]="getNextStatuses(order.status)">
+      {{ getNextStatuses(order.status) }}
+    </option>
+  </select>
+</td>
+
+
+<td *ngIf="isUpdateId !== order.id"
+    (click)="isStatusUpdate(order.id)"
+    [class.disabled]="order.status === 'DELIVERED' || order.status=='RETURNED'|| order.status=='CANCELLED'">
+  <i class="bi bi-three-dots-vertical"></i>
+</td>
+<td><button (click)="getItems(order)">check</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <div class="sales-table" *ngIf="isitem">
+      <button (click)="getOrders()">back</button>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>orderId</th>
+            <th>productId</th>
+            <th>product-name</th>
+            <th>quantity</th>
+            <th>price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of items">
+            <td>{{ i.id }}</td>
+            <td>{{ i.orderId }}</td>
+            <td>{{ i.productId}}</td>
+            <td>{{ i.productName }}</td>
+            <td>{{ i.quantity }}</td>
+            <td >{{i.unitPrice}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination">
+      <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
+
+      <button *ngFor="let page of [].constructor(totalPages); let i = index"
+              (click)="goToPage(i + 1)"
+              [class.active]="currentPage === i + 1">
+        {{ i + 1 }}
+      </button>
+
+      <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+  </div>
+</div>
